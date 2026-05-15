@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Dental — Modern Minimalist Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#f7f3ed;
+  --cream2:#ede8e0;
+  --cream3:#e0d9ce;
+  --sage:#7a9e7e;
+  --sage-dark:#4f7254;
+  --sage-light:#b8d4ba;
+  --sage-pale:#eaf2eb;
+  --ink:#1c1c1a;
+  --ink2:#3a3a35;
+  --muted:#8a8a80;
+  --white:#ffffff;
+  --border:rgba(122,158,126,0.2);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+  position:fixed;width:10px;height:10px;background:var(--sage);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease,opacity 0.2s;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid var(--sage);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.35s ease,width 0.3s,height 0.3s,opacity 0.2s;
+  transform:translate(-50%,-50%);opacity:0.5;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 4rem;
+  transition:background 0.4s,backdrop-filter 0.4s,padding 0.4s;
+}
+nav.scrolled{
+  background:rgba(247,243,237,0.88);
+  backdrop-filter:blur(20px);
+  padding:1rem 4rem;
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-weight:400;letter-spacing:0.05em;
+  color:var(--ink);text-decoration:none;
+}
+.nav-logo em{color:var(--sage);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink2);text-decoration:none;
+  transition:color 0.2s;font-weight:500;
+}
+.nav-links a:hover{color:var(--sage)}
+.nav-cta{
+  background:var(--sage);color:var(--white);
+  padding:0.7rem 1.8rem;border-radius:100px;
+  font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+  font-weight:600;text-decoration:none;
+  transition:background 0.2s,transform 0.2s;
+  font-family:'Jost',sans-serif;
+}
+.nav-cta:hover{background:var(--sage-dark);transform:translateY(-1px)}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:0 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;
+  justify-content:center;padding-right:4rem;
+  padding-top:8rem;padding-bottom:6rem;
+}
+.hero-eyebrow{
+  font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--sage);font-weight:600;margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--sage)}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,5.5vw,5.2rem);
+  font-weight:300;line-height:1.08;letter-spacing:-0.01em;
+  color:var(--ink);margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.9s 0.35s forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--sage)}
+.hero-sub{
+  font-size:1rem;line-height:1.8;color:var(--muted);
+  max-width:400px;margin-bottom:3rem;
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;font-weight:300;
+}
+.hero-btns{
+  display:flex;gap:1.2rem;align-items:center;
+  opacity:0;animation:fadeUp 0.8s 0.65s forwards;
+}
+.btn-sage{
+  background:var(--sage);color:#fff;
+  padding:1rem 2.5rem;border-radius:100px;
+  font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;
+  font-weight:600;text-decoration:none;
+  transition:background 0.2s,transform 0.2s,box-shadow 0.2s;
+  display:inline-block;font-family:'Jost',sans-serif;
+}
+.btn-sage:hover{background:var(--sage-dark);transform:translateY(-2px);box-shadow:0 12px 30px rgba(79,114,84,0.25)}
+.btn-outline{
+  color:var(--ink2);font-size:0.82rem;letter-spacing:0.08em;
+  text-decoration:none;display:flex;align-items:center;gap:0.5rem;
+  font-weight:500;transition:color 0.2s;
+}
+.btn-outline:hover{color:var(--sage)}
+.btn-outline span{font-size:1.2rem;transition:transform 0.2s}
+.btn-outline:hover span{transform:translateX(4px)}
+
+.hero-stats{
+  display:flex;gap:3rem;margin-top:4rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+}
+.stat-item{}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:300;color:var(--sage-dark);line-height:1;
+}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.06em;margin-top:0.3rem}
+
+.hero-right{
+  position:relative;display:flex;align-items:center;
+  padding-top:6rem;
+}
+.hero-img-wrap{
+  width:100%;height:80vh;max-height:680px;
+  border-radius:0 0 200px 200px;
+  overflow:hidden;position:relative;
+  background:var(--sage-pale);
+  opacity:0;animation:fadeIn 1.2s 0.4s forwards;
+}
+.hero-img-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,var(--sage-pale) 0%,var(--sage-light) 50%,#c8deca 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+/* Decorative tooth icon SVG */
+.tooth-svg{width:180px;opacity:0.3}
+.hero-float-card{
+  position:absolute;bottom:60px;left:-30px;
+  background:var(--white);border-radius:20px;
+  padding:1.2rem 1.5rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+  display:flex;align-items:center;gap:1rem;
+  animation:float 4s ease-in-out infinite;
+}
+.hfc-icon{
+  width:44px;height:44px;background:var(--sage-pale);
+  border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;
+}
+.hfc-text{font-size:0.78rem;line-height:1.5}
+.hfc-text strong{display:block;font-weight:600;color:var(--ink);font-size:0.85rem}
+.hfc-text span{color:var(--muted)}
+
+.hero-bg-circle{
+  position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:var(--sage-pale);z-index:-1;
+  opacity:0;animation:fadeIn 1s 0.1s forwards;
+}
+
+/* SECTION BASE */
+section{padding:7rem 4rem}
+.section-tag{
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--sage);font-weight:600;margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--sage)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,3.6rem);font-weight:300;
+  line-height:1.1;letter-spacing:-0.01em;color:var(--ink);
+}
+.section-title em{font-style:italic;color:var(--sage)}
+
+/* SERVICES */
+#services{background:var(--white)}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem}
+.services-intro{color:var(--muted);line-height:1.9;max-width:400px;font-size:0.97rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--cream3)}
+.service-card{
+  background:var(--white);padding:2.5rem;
+  transition:background 0.3s;position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--sage);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover{background:var(--cream)}
+.svc-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--cream3);
+  line-height:1;margin-bottom:1.5rem;
+  transition:color 0.3s;
+}
+.service-card:hover .svc-num{color:var(--sage-light)}
+.svc-icon{font-size:1.8rem;margin-bottom:1rem}
+.svc-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:400;color:var(--ink);margin-bottom:0.8rem;
+}
+.svc-desc{font-size:0.88rem;color:var(--muted);line-height:1.8}
+.svc-link{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  margin-top:1.5rem;font-size:0.78rem;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--sage);font-weight:600;
+  text-decoration:none;transition:gap 0.2s;
+}
+.svc-link:hover{gap:0.8rem}
+
+/* ABOUT */
+#about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-img-wrap{
+  border-radius:30px 30px 120px 30px;
+  overflow:hidden;height:560px;
+  background:linear-gradient(145deg,var(--sage-pale),var(--sage-light));
+  position:relative;
+}
+.about-img-inner{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#d4e8d6 0%,#a8c9ab 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-badge{
+  position:absolute;bottom:2rem;right:2rem;
+  background:var(--white);border-radius:16px;
+  padding:1.2rem 1.5rem;box-shadow:0 12px 40px rgba(0,0,0,0.08);
+}
+.ab-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:300;color:var(--sage-dark);line-height:1;
+}
+.ab-text{font-size:0.78rem;color:var(--muted);margin-top:0.2rem}
+.about-content{}
+.about-body{color:var(--muted);line-height:1.9;font-size:0.97rem;margin:1.5rem 0 2rem}
+.about-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.about-list li{
+  display:flex;align-items:flex-start;gap:1rem;
+  font-size:0.9rem;color:var(--ink2);
+}
+.about-list li::before{
+  content:'✦';color:var(--sage);font-size:0.7rem;
+  margin-top:0.2rem;flex-shrink:0;
+}
+.team-row{display:flex;gap:1.2rem;margin-top:3rem}
+.team-card{
+  background:var(--white);border-radius:20px;
+  padding:1.2rem;text-align:center;flex:1;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.06)}
+.team-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sage-pale),var(--sage-light));
+  margin:0 auto 0.8rem;display:flex;align-items:center;
+  justify-content:center;font-size:1.6rem;
+}
+.team-name{font-size:0.9rem;font-weight:600;color:var(--ink)}
+.team-role{font-size:0.75rem;color:var(--muted);margin-top:0.2rem}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--sage-dark);color:var(--white);padding:7rem 4rem}
+#testimonials .section-tag{color:var(--sage-light)}
+#testimonials .section-tag::before{background:var(--sage-light)}
+#testimonials .section-title{color:var(--white)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.review-card{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  border-radius:24px;padding:2rem;
+  transition:background 0.3s,transform 0.3s;
+}
+.review-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-4px)}
+.stars{color:var(--sage-light);font-size:0.9rem;letter-spacing:0.1em;margin-bottom:1.2rem}
+.review-text{
+  font-size:0.95rem;line-height:1.85;
+  color:rgba(255,255,255,0.8);font-weight:300;
+  font-style:italic;margin-bottom:1.5rem;
+}
+.review-author{display:flex;align-items:center;gap:0.8rem}
+.rev-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:600;
+}
+.rev-name{font-size:0.85rem;font-weight:600;color:#fff}
+.rev-proc{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:0.1rem}
+
+/* PRICING */
+#pricing{background:var(--cream)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+.price-card{
+  background:var(--white);border-radius:28px;padding:2.5rem;
+  border:1.5px solid transparent;transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.price-card.featured{
+  background:var(--sage-dark);color:var(--white);
+  border-color:var(--sage-dark);
+}
+.price-card:not(.featured):hover{border-color:var(--sage);transform:translateY(-4px)}
+.price-tier{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  font-weight:600;color:var(--sage);margin-bottom:0.8rem;
+}
+.price-card.featured .price-tier{color:var(--sage-light)}
+.price-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem;
+}
+.price-card.featured .price-name{color:#fff}
+.price-desc{font-size:0.85rem;color:var(--muted);margin-bottom:2rem;line-height:1.6}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.6)}
+.price-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--sage-dark);
+  line-height:1;margin-bottom:0.3rem;
+}
+.price-card.featured .price-num{color:#fff}
+.price-period{font-size:0.8rem;color:var(--muted);margin-bottom:2rem}
+.price-card.featured .price-period{color:rgba(255,255,255,0.5)}
+.price-divider{height:1px;background:var(--cream2);margin-bottom:1.5rem}
+.price-card.featured .price-divider{background:rgba(255,255,255,0.15)}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.85rem;margin-bottom:2rem}
+.price-features li{font-size:0.88rem;color:var(--ink2);display:flex;align-items:center;gap:0.7rem}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.8)}
+.price-features li::before{content:'✓';color:var(--sage);font-weight:700;flex-shrink:0}
+.price-card.featured .price-features li::before{color:var(--sage-light)}
+.btn-price{
+  display:block;text-align:center;
+  padding:0.9rem;border-radius:100px;
+  font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+  font-weight:600;text-decoration:none;transition:all 0.2s;
+  font-family:'Jost',sans-serif;
+}
+.btn-price-outline{
+  border:1.5px solid var(--sage);color:var(--sage);
+  background:transparent;
+}
+.btn-price-outline:hover{background:var(--sage);color:#fff}
+.btn-price-solid{background:var(--white);color:var(--sage-dark)}
+.btn-price-solid:hover{background:var(--cream);transform:translateY(-1px)}
+.price-badge{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:var(--sage-light);color:var(--sage-dark);
+  font-size:0.7rem;font-weight:700;letter-spacing:0.06em;
+  padding:0.3rem 0.8rem;border-radius:100px;text-transform:uppercase;
+}
+
+/* BOOKING */
+#booking{background:var(--white)}
+.booking-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:start;margin-top:4rem;
+}
+.booking-form{background:var(--cream);border-radius:28px;padding:3rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem}
+.form-group.full{grid-column:1/-1}
+label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--ink2)}
+input,select,textarea{
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:12px;padding:0.9rem 1.2rem;
+  font-family:'Jost',sans-serif;font-size:0.92rem;
+  color:var(--ink);transition:border-color 0.2s;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--sage)}
+textarea{resize:vertical;min-height:100px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a9e7e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.form-submit{
+  width:100%;margin-top:1.5rem;
+  background:var(--sage);color:#fff;border:none;
+  border-radius:100px;padding:1.1rem;
+  font-family:'Jost',sans-serif;font-size:0.85rem;
+  letter-spacing:0.12em;text-transform:uppercase;font-weight:600;
+  cursor:none;transition:background 0.2s,transform 0.2s;
+}
+.form-submit:hover{background:var(--sage-dark);transform:translateY(-2px)}
+.booking-info{}
+.bi-item{
+  display:flex;gap:1.2rem;padding:1.5rem 0;
+  border-bottom:1px solid var(--border);align-items:flex-start;
+}
+.bi-icon{
+  width:48px;height:48px;flex-shrink:0;
+  background:var(--sage-pale);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.bi-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--sage);margin-bottom:0.3rem}
+.bi-text{font-size:0.9rem;color:var(--ink2);line-height:1.6}
+
+/* CONTACT & MAP */
+#contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;margin-top:4rem}
+.contact-info{}
+.contact-details{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.cd-item{display:flex;gap:1rem;align-items:flex-start}
+.cd-icon{
+  width:42px;height:42px;background:var(--sage-pale);
+  border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.cd-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:0.3rem}
+.cd-val{font-size:0.92rem;color:var(--ink);line-height:1.6}
+.hours-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0.5rem 2rem;margin-top:1rem;
+}
+.hour-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:0.4rem 0;border-bottom:1px solid var(--border)}
+.hour-day{color:var(--muted)}
+.hour-time{color:var(--ink);font-weight:500}
+.map-wrap{
+  border-radius:28px;overflow:hidden;
+  background:linear-gradient(145deg,var(--sage-pale),#d4e8d6);
+  min-height:400px;position:relative;
+}
+/* Decorative map illustration */
+.map-placeholder{
+  width:100%;height:100%;min-height:400px;
+  background:linear-gradient(145deg,#e8f4ea,#c8e0ca);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+}
+.map-pin{font-size:3rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.map-label{
+  background:var(--white);border-radius:12px;padding:0.8rem 1.5rem;
+  font-size:0.85rem;font-weight:600;color:var(--ink);
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+.map-address{font-size:0.8rem;color:var(--muted);margin-top:0.2rem;text-align:center}
+
+/* FOOTER */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.5);
+  padding:4rem;
+}
+.footer-inner{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{color:#fff;font-size:1.4rem}
+.footer-tagline{font-size:0.87rem;line-height:1.8;margin-top:1rem;max-width:260px}
+.footer-col h4{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  font-weight:600;color:#fff;margin-bottom:1.2rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.footer-links a{font-size:0.87rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--sage-light)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:2rem;display:flex;justify-content:space-between;
+  font-size:0.8rem;align-items:center;
+}
+.footer-bottom a{color:rgba(255,255,255,0.3);text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+.reveal-delay-5{transition-delay:0.5s}
+
+/* MOBILE NAV TOGGLE */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.nav-toggle span{width:22px;height:1.5px;background:var(--ink);transition:all 0.3s;display:block}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1.2rem 2rem}
+  nav.scrolled{padding:0.8rem 2rem}
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  #hero{grid-template-columns:1fr;padding:6rem 2rem 3rem;min-height:auto}
+  .hero-right{display:none}
+  .hero-left{padding-right:0}
+  section{padding:5rem 2rem}
+  #about{grid-template-columns:1fr}
+  .about-img-wrap{height:300px;border-radius:20px}
+  .services-header{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .reviews-grid,.pricing-grid{grid-template-columns:1fr}
+  .booking-wrap,.contact-grid,.footer-inner{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hours-grid{grid-template-columns:1fr}
+  #about{padding:5rem 2rem;display:block}
+  #booking{padding:5rem 2rem}
+  #testimonials{padding:5rem 2rem}
+  #services{padding:5rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Aura <em>Dental</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Appointment</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Your smile, our craft</div>
+    <h1 class="hero-h1">Modern dental care,<br><em>beautifully</em> done.</h1>
+    <p class="hero-sub">Aura Dental combines precision dentistry with a calm, minimalist environment — where every visit feels less like a clinic and more like a retreat.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-sage">Book a Visit</a>
+      <a href="#services" class="btn-outline">Our Services <span>→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of care</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4800+</div>
+        <div class="stat-label">Happy patients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Patient rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder">
+        <svg class="tooth-svg" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 8C40 8 20 22 20 45c0 14 6 22 10 32 4 12 6 30 8 42 2 10 6 13 10 13 5 0 7-5 8-14l4-22 4 22c1 9 3 14 8 14 4 0 8-3 10-13 2-12 4-30 8-42 4-10 10-18 10-32C100 22 80 8 60 8z" fill="rgba(122,158,126,0.3)" stroke="rgba(79,114,84,0.5)" stroke-width="2"/>
+          <path d="M45 35c-3 0-8 3-8 10 0 5 3 8 6 8" stroke="rgba(79,114,84,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M75 35c3 0 8 3 8 10 0 5-3 8-6 8" stroke="rgba(79,114,84,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-float-card">
+      <div class="hfc-icon">🦷</div>
+      <div class="hfc-text">
+        <strong>Next slot available</strong>
+        <span>Today, 3:00 PM — Dr. Meera</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag reveal">What we offer</div>
+      <h2 class="section-title reveal reveal-delay-1">Care for every<br><em>aspect</em> of your smile</h2>
+    </div>
+    <p class="services-intro reveal reveal-delay-2">From routine cleanings to complete smile transformations — we offer a full spectrum of dental care in one serene, modern space.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">✦</div>
+      <div class="svc-name">General Dentistry</div>
+      <p class="svc-desc">Routine examinations, professional cleanings, fillings, and preventive care to keep your teeth healthy and bright.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">◎</div>
+      <div class="svc-name">Cosmetic Dentistry</div>
+      <p class="svc-desc">Teeth whitening, veneers, bonding, and smile makeovers designed to enhance your natural beauty.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">⬡</div>
+      <div class="svc-name">Orthodontics</div>
+      <p class="svc-desc">Invisible aligners and traditional braces to straighten teeth at any age, with precision and comfort.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">▷</div>
+      <div class="svc-name">Dental Implants</div>
+      <p class="svc-desc">Permanent, natural-looking tooth replacements that restore function and confidence for a lifetime.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">◈</div>
+      <div class="svc-name">Root Canal Therapy</div>
+      <p class="svc-desc">Comfortable, effective treatment to save your natural tooth and relieve pain — far gentler than you expect.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">◇</div>
+      <div class="svc-name">Pediatric Dentistry</div>
+      <p class="svc-desc">A warm, calming environment for children's dental care — building healthy habits and happy smiles from the start.</p>
+      <a href="#booking" class="svc-link">Book now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-wrap reveal">
+    <div class="about-img-inner">
+      <svg width="140" viewBox="0 0 120 140" fill="none">
+        <path d="M60 8C40 8 20 22 20 45c0 14 6 22 10 32 4 12 6 30 8 42 2 10 6 13 10 13 5 0 7-5 8-14l4-22 4 22c1 9 3 14 8 14 4 0 8-3 10-13 2-12 4-30 8-42 4-10 10-18 10-32C100 22 80 8 60 8z" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="about-badge">
+      <div class="ab-num">12+</div>
+      <div class="ab-text">Years of excellence</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-tag reveal">Our philosophy</div>
+    <h2 class="section-title reveal reveal-delay-1">Dentistry that puts<br><em>you</em> at ease</h2>
+    <p class="about-body reveal reveal-delay-2">At Aura Dental, we believe exceptional dental care is built on trust, precision, and a genuinely calm experience. Our team of specialists brings warmth and expertise to every appointment — because your comfort matters as much as your care.</p>
+    <ul class="about-list reveal reveal-delay-3">
+      <li>State-of-the-art digital X-rays and 3D scanning technology</li>
+      <li>Painless anaesthesia and sedation options available</li>
+      <li>Strict sterilisation protocols exceeding safety standards</li>
+      <li>Transparent pricing with no hidden fees — ever</li>
+    </ul>
+    <div class="team-row reveal reveal-delay-4">
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚕️</div>
+        <div class="team-name">Dr. Meera Nair</div>
+        <div class="team-role">Principal Dentist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍⚕️</div>
+        <div class="team-name">Dr. Arjun Rao</div>
+        <div class="team-role">Orthodontist</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚕️</div>
+        <div class="team-name">Dr. Priya Shah</div>
+        <div class="team-role">Cosmetic Specialist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag reveal">Patient stories</div>
+  <h2 class="section-title reveal reveal-delay-1">Words from those<br><em>who visited</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I was terrified of dentists for years. Aura Dental changed everything — the space is beautiful, the team is so calm, and I left feeling genuinely proud of my smile."</p>
+      <div class="review-author">
+        <div class="rev-avatar">AN</div>
+        <div>
+          <div class="rev-name">Ananya N.</div>
+          <div class="rev-proc">Teeth Whitening</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Dr. Meera explained everything so clearly before my implant procedure. Zero pain, zero anxiety. The results are absolutely natural-looking."</p>
+      <div class="review-author">
+        <div class="rev-avatar">RK</div>
+        <div>
+          <div class="rev-name">Rohit K.</div>
+          <div class="rev-proc">Dental Implant</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Brought my 7-year-old here for the first time — she actually asked when she could come back! The pediatric team is genuinely wonderful with kids."</p>
+      <div class="review-author">
+        <div class="rev-avatar">SP</div>
+        <div>
+          <div class="rev-name">Smitha P.</div>
+          <div class="rev-proc">Pediatric Visit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="text-align:center;margin-bottom:1rem">
+    <div class="section-tag reveal" style="justify-content:center">Transparent pricing</div>
+    <h2 class="section-title reveal reveal-delay-1">Simple, honest rates</h2>
+    <p class="reveal reveal-delay-2" style="color:var(--muted);margin-top:1rem;font-size:0.97rem">No surprises. No hidden fees. Just clear pricing for exceptional care.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal reveal-delay-1">
+      <div class="price-tier">Essential</div>
+      <div class="price-name">Basic Care</div>
+      <p class="price-desc">Perfect for routine check-ups and maintenance</p>
+      <div class="price-num">₹799</div>
+      <div class="price-period">per visit</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Dental examination</li>
+        <li>Professional cleaning</li>
+        <li>X-ray (1 set)</li>
+        <li>Treatment plan</li>
+        <li>Oral hygiene guidance</li>
+      </ul>
+      <a href="#booking" class="btn-price btn-price-outline">Book Now</a>
+    </div>
+    <div class="price-card featured reveal reveal-delay-2">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-tier">Complete</div>
+      <div class="price-name">Full Smile</div>
+      <p class="price-desc">Comprehensive care for your entire oral health</p>
+      <div class="price-num">₹2,499</div>
+      <div class="price-period">per visit</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Everything in Basic</li>
+        <li>Full digital X-ray set</li>
+        <li>Scaling & polishing</li>
+        <li>Fluoride treatment</li>
+        <li>Smile assessment</li>
+        <li>Priority scheduling</li>
+      </ul>
+      <a href="#booking" class="btn-price btn-price-solid">Book Now</a>
+    </div>
+    <div class="price-card reveal reveal-delay-3">
+      <div class="price-tier">Premium</div>
+      <div class="price-name">Smile Makeover</div>
+      <p class="price-desc">Total cosmetic transformation, customised for you</p>
+      <div class="price-num">₹8,999</div>
+      <div class="price-period">starting from</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>Complete oral health audit</li>
+        <li>3D smile simulation</li>
+        <li>Whitening treatment</li>
+        <li>Veneers consultation</li>
+        <li>Dedicated coordinator</li>
+        <li>12-month follow-up plan</li>
+      </ul>
+      <a href="#booking" class="btn-price btn-price-outline">Book Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-tag reveal">Schedule a visit</div>
+  <h2 class="section-title reveal reveal-delay-1">Book your<br><em>appointment</em></h2>
+  <div class="booking-wrap">
+    <div class="booking-form reveal reveal-delay-2">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Meera">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Sharma">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="meera@email.com">
+        </div>
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service">
+            <option>General Check-up</option>
+            <option>Teeth Cleaning</option>
+            <option>Cosmetic Consultation</option>
+            <option>Orthodontics</option>
+            <option>Dental Implant</option>
+            <option>Root Canal</option>
+            <option>Pediatric Dentistry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group full">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" placeholder="Any concerns, allergies, or preferences…"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="handleBooking(this)">Confirm Appointment →</button>
+    </div>
+    <div class="booking-info reveal reveal-delay-3">
+      <p style="color:var(--muted);font-size:0.97rem;line-height:1.9;margin-bottom:2rem">We'll confirm your appointment within 2 hours. Walk-ins welcome during working hours — simply check in at reception.</p>
+      <div class="bi-item">
+        <div class="bi-icon">📍</div>
+        <div>
+          <div class="bi-label">Location</div>
+          <div class="bi-text">42, Wellness Park, PCMC,<br>Pimpri-Chinchwad, Pune — 411018</div>
+        </div>
+      </div>
+      <div class="bi-item">
+        <div class="bi-icon">📞</div>
+        <div>
+          <div class="bi-label">Phone</div>
+          <div class="bi-text">+91 98765 43210<br>+91 020-2765 4321</div>
+        </div>
+      </div>
+      <div class="bi-item">
+        <div class="bi-icon">⏰</div>
+        <div>
+          <div class="bi-label">Hours</div>
+          <div class="bi-text">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 2:00 PM</div>
+        </div>
+      </div>
+      <div class="bi-item">
+        <div class="bi-icon">💳</div>
+        <div>
+          <div class="bi-label">Payment</div>
+          <div class="bi-text">Cash, Cards, UPI, EMI options<br>All major insurances accepted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & MAP -->
+<section id="contact">
+  <div class="section-tag reveal">Find us</div>
+  <h2 class="section-title reveal reveal-delay-1">Visit <em>Aura Dental</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal reveal-delay-2">
+      <div class="contact-details">
+        <div class="cd-item">
+          <div class="cd-icon">📍</div>
+          <div>
+            <div class="cd-label">Address</div>
+            <div class="cd-val">42, Wellness Park, Near PCMC HQ<br>Pimpri-Chinchwad, Pune — 411018<br>Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon">📞</div>
+          <div>
+            <div class="cd-label">Contact</div>
+            <div class="cd-val">+91 98765 43210<br>auradental@email.com</div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon">🅿️</div>
+          <div>
+            <div class="cd-label">Parking</div>
+            <div class="cd-val">Free parking available in building<br>Metro: Pimpri Station (5 min walk)</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem">
+        <div class="cd-label" style="margin-bottom:1rem">Clinic Hours</div>
+        <div class="hours-grid">
+          <div class="hour-row"><span class="hour-day">Monday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Tuesday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Wednesday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Thursday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Friday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">9AM – 7PM</span></div>
+          <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">10AM – 2PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap reveal reveal-delay-3">
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <div class="map-label">Aura Dental Clinic</div>
+        <div class="map-address">42, Wellness Park, PCMC, Pune</div>
+        <a href="https://maps.google.com" target="_blank" style="margin-top:1rem;background:var(--sage);color:#fff;padding:0.65rem 1.5rem;border-radius:100px;font-size:0.8rem;font-weight:600;text-decoration:none;font-family:'Jost',sans-serif;letter-spacing:0.06em">Open in Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Aura <em style="color:var(--sage-light);font-style:normal">Dental</em></a>
+      <p class="footer-tagline">Modern dentistry in a serene, minimalist space. Because your smile deserves extraordinary care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">General Dentistry</a></li>
+        <li><a href="#services">Cosmetic</a></li>
+        <li><a href="#services">Orthodontics</a></li>
+        <li><a href="#services">Implants</a></li>
+        <li><a href="#services">Pediatric</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Clinic</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#about">Our Team</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:auradental@email.com">auradental@email.com</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#">Emergency Line</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Aura Dental. All rights reserved.</span>
+    <span>Pimpri-Chinchwad, Pune, Maharashtra</span>
+  </div>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.service-card,.team-card,.review-card,.price-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.width='60px';ring.style.height='60px';ring.style.opacity='0.25';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.width='36px';ring.style.height='36px';ring.style.opacity='0.5';
+  });
+});
+
+// NAVBAR SCROLL
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// SCROLL REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+
+// BOOKING FORM
+function handleBooking(btn){
+  btn.textContent='✓ Appointment Requested!';
+  btn.style.background='var(--sage-dark)';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Confirm Appointment →';
+    btn.style.background='';
+    btn.disabled=false;
+  },4000);
+}
+
+// MOBILE NAV
+document.querySelector('.nav-toggle').addEventListener('click',function(){
+  const links=document.querySelector('.nav-links');
+  const cta=document.querySelector('.nav-cta');
+  if(links.style.display==='flex'){
+    links.style.display='none';
+    cta.style.display='none';
+  } else {
+    links.style.cssText='display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(247,243,237,0.97);backdrop-filter:blur(20px);padding:2rem;gap:1.5rem;border-bottom:1px solid rgba(122,158,126,0.2)';
+    cta.style.cssText='display:block;text-align:center;margin:0 2rem 2rem;position:fixed;top:auto;bottom:0;left:0;right:0';
+  }
+});
+</script>
+</body>
+</html>
